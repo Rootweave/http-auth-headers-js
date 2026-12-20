@@ -1,0 +1,1328 @@
+{
+ "cases": [
+  {
+   "suite": "greenbytes",
+   "id": "simplebasic",
+   "fields": [
+    "Basic realm=\"foo\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasiclf",
+   "fields": [
+    "Basic\r\n realm=\"foo\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicucase",
+   "fields": [
+    "BASIC REALM=\"foo\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasictok",
+   "fields": [
+    "Basic realm=foo"
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasictokbs",
+   "fields": [
+    "Basic realm=\\f\\o\\o"
+   ],
+   "expected": null
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicsq",
+   "fields": [
+    "Basic realm='foo'"
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "'foo'"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicpct",
+   "fields": [
+    "Basic realm=\"foo%20bar\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo%20bar"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasiccomma",
+   "fields": [
+    "Basic , realm=\"foo\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasiccomma2",
+   "fields": [
+    "Basic, realm=\"foo\""
+   ],
+   "expected": null
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicnorealm",
+   "fields": [
+    "Basic"
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     []
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasic2realms",
+   "fields": [
+    "Basic realm=\"foo\", realm=\"bar\""
+   ],
+   "expected": null
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicwsrealm",
+   "fields": [
+    "Basic realm = \"foo\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicrealmsqc",
+   "fields": [
+    "Basic realm=\"\\f\\o\\o\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicrealmsqc2",
+   "fields": [
+    "Basic realm=\"\\\"foo\\\"\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "\"foo\""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicnewparam1",
+   "fields": [
+    "Basic realm=\"foo\", bar=\"xyz\",, a=b,,,c=d"
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ],
+      [
+       "bar",
+       "xyz"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "d"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicnewparam2",
+   "fields": [
+    "Basic bar=\"xyz\", realm=\"foo\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "bar",
+       "xyz"
+      ],
+      [
+       "realm",
+       "foo"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicrealmiso88591",
+   "fields": [
+    "Basic realm=\"foo-\u00e4\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo-\u00e4"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicrealmutf8",
+   "fields": [
+    "Basic realm=\"foo-\u00c3\u00a4\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo-\u00c3\u00a4"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "simplebasicrealmrfc2047",
+   "fields": [
+    "Basic realm=\"=?ISO-8859-1?Q?foo-=E4?=\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "=?ISO-8859-1?Q?foo-=E4?="
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multibasicunknown",
+   "fields": [
+    "Basic realm=\"basic\", Newauth realm=\"newauth\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ],
+    [
+     "newauth",
+     null,
+     [
+      [
+       "realm",
+       "newauth"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multibasicunknownnoparam",
+   "fields": [
+    "Basic realm=\"basic\", Newauth"
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ],
+    [
+     "newauth",
+     null,
+     []
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multibasicunknown2",
+   "fields": [
+    "Newauth realm=\"newauth\", Basic realm=\"basic\""
+   ],
+   "expected": [
+    [
+     "newauth",
+     null,
+     [
+      [
+       "realm",
+       "newauth"
+      ]
+     ]
+    ],
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multibasicunknown2np",
+   "fields": [
+    "Newauth, Basic realm=\"basic\""
+   ],
+   "expected": [
+    [
+     "newauth",
+     null,
+     []
+    ],
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multibasicunknown2mf",
+   "fields": [
+    "Newauth realm=\"newauth\"",
+    "Basic realm=\"basic\""
+   ],
+   "expected": [
+    [
+     "newauth",
+     null,
+     [
+      [
+       "realm",
+       "newauth"
+      ]
+     ]
+    ],
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multibasicempty",
+   "fields": [
+    ",Basic realm=\"basic\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multibasicqs",
+   "fields": [
+    "Newauth realm=\"apps\", type=1, title=\"Login to \\\"apps\\\"\", Basic realm=\"simple\" "
+   ],
+   "expected": [
+    [
+     "newauth",
+     null,
+     [
+      [
+       "realm",
+       "apps"
+      ],
+      [
+       "type",
+       "1"
+      ],
+      [
+       "title",
+       "Login to \"apps\""
+      ]
+     ]
+    ],
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "simple"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "multidisgscheme",
+   "fields": [
+    "Newauth realm=\"Newauth Realm\", basic=foo, Basic realm=\"Basic Realm\" "
+   ],
+   "expected": [
+    [
+     "newauth",
+     null,
+     [
+      [
+       "realm",
+       "Newauth Realm"
+      ],
+      [
+       "basic",
+       "foo"
+      ]
+     ]
+    ],
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "Basic Realm"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "unknown",
+   "fields": [
+    "Newauth param=\"value\""
+   ],
+   "expected": [
+    [
+     "newauth",
+     null,
+     [
+      [
+       "param",
+       "value"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "parametersnotrequired",
+   "fields": [
+    "A, B"
+   ],
+   "expected": [
+    [
+     "a",
+     null,
+     []
+    ],
+    [
+     "b",
+     null,
+     []
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "disguisedrealm",
+   "fields": [
+    "Basic foo=\"realm=nottherealm\", realm=\"basic\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "foo",
+       "realm=nottherealm"
+      ],
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "disguisedrealm2",
+   "fields": [
+    "Basic nottherealm=\"nottherealm\", realm=\"basic\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "nottherealm",
+       "nottherealm"
+      ],
+      [
+       "realm",
+       "basic"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "greenbytes",
+   "id": "missingquote",
+   "fields": [
+    "Basic realm=\"basic"
+   ],
+   "expected": null
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc9110-11.6.1",
+   "fields": [
+    "Basic realm=\"simple\", Newauth realm=\"apps\", type=1, title=\"Login to \\\"apps\\\"\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "simple"
+      ]
+     ]
+    ],
+    [
+     "newauth",
+     null,
+     [
+      [
+       "realm",
+       "apps"
+      ],
+      [
+       "type",
+       "1"
+      ],
+      [
+       "title",
+       "Login to \"apps\""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc6750-3-a",
+   "fields": [
+    "Bearer realm=\"example\""
+   ],
+   "expected": [
+    [
+     "bearer",
+     null,
+     [
+      [
+       "realm",
+       "example"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc6750-3-b",
+   "fields": [
+    "Bearer realm=\"example\", error=\"invalid_token\", error_description=\"The access token expired\""
+   ],
+   "expected": [
+    [
+     "bearer",
+     null,
+     [
+      [
+       "realm",
+       "example"
+      ],
+      [
+       "error",
+       "invalid_token"
+      ],
+      [
+       "error_description",
+       "The access token expired"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc7617-2",
+   "fields": [
+    "Basic realm=\"WallyWorld\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "WallyWorld"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc7617-2.1",
+   "fields": [
+    "Basic realm=\"foo\", charset=\"UTF-8\""
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "foo"
+      ],
+      [
+       "charset",
+       "UTF-8"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc7616-3.9.1",
+   "fields": [
+    "Digest realm=\"http-auth@example.org\", qop=\"auth, auth-int\", algorithm=SHA-256, nonce=\"7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v\", opaque=\"FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS\"",
+    "Digest realm=\"http-auth@example.org\", qop=\"auth, auth-int\", algorithm=MD5, nonce=\"7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v\", opaque=\"FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS\""
+   ],
+   "expected": [
+    [
+     "digest",
+     null,
+     [
+      [
+       "realm",
+       "http-auth@example.org"
+      ],
+      [
+       "qop",
+       "auth, auth-int"
+      ],
+      [
+       "algorithm",
+       "SHA-256"
+      ],
+      [
+       "nonce",
+       "7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v"
+      ],
+      [
+       "opaque",
+       "FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+      ]
+     ]
+    ],
+    [
+     "digest",
+     null,
+     [
+      [
+       "realm",
+       "http-auth@example.org"
+      ],
+      [
+       "qop",
+       "auth, auth-int"
+      ],
+      [
+       "algorithm",
+       "MD5"
+      ],
+      [
+       "nonce",
+       "7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v"
+      ],
+      [
+       "opaque",
+       "FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc7616-3.9.1-one-field",
+   "fields": [
+    "Digest realm=\"http-auth@example.org\", qop=\"auth, auth-int\", algorithm=SHA-256, nonce=\"7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v\", opaque=\"FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS\", Digest realm=\"http-auth@example.org\", qop=\"auth, auth-int\", algorithm=MD5, nonce=\"7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v\", opaque=\"FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS\""
+   ],
+   "expected": [
+    [
+     "digest",
+     null,
+     [
+      [
+       "realm",
+       "http-auth@example.org"
+      ],
+      [
+       "qop",
+       "auth, auth-int"
+      ],
+      [
+       "algorithm",
+       "SHA-256"
+      ],
+      [
+       "nonce",
+       "7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v"
+      ],
+      [
+       "opaque",
+       "FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+      ]
+     ]
+    ],
+    [
+     "digest",
+     null,
+     [
+      [
+       "realm",
+       "http-auth@example.org"
+      ],
+      [
+       "qop",
+       "auth, auth-int"
+      ],
+      [
+       "algorithm",
+       "MD5"
+      ],
+      [
+       "nonce",
+       "7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v"
+      ],
+      [
+       "opaque",
+       "FQhe/qaU925kfnzjCev0ciny7QMkPqMAFRtzCUYo5tdS"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc9449-7.1",
+   "fields": [
+    "DPoP algs=\"ES256 PS256\""
+   ],
+   "expected": [
+    [
+     "dpop",
+     null,
+     [
+      [
+       "algs",
+       "ES256 PS256"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc9449-8",
+   "fields": [
+    "DPoP error=\"use_dpop_nonce\", error_description=\"Resource server requires nonce in DPoP proof\""
+   ],
+   "expected": [
+    [
+     "dpop",
+     null,
+     [
+      [
+       "error",
+       "use_dpop_nonce"
+      ],
+      [
+       "error_description",
+       "Resource server requires nonce in DPoP proof"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc9728-5.1",
+   "fields": [
+    "Bearer resource_metadata=\"https://resource.example.com/.well-known/oauth-protected-resource\""
+   ],
+   "expected": [
+    [
+     "bearer",
+     null,
+     [
+      [
+       "resource_metadata",
+       "https://resource.example.com/.well-known/oauth-protected-resource"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "rfc9470-3",
+   "fields": [
+    "Bearer error=\"insufficient_user_authentication\", error_description=\"A different authentication level is required\", acr_values=\"myACR\""
+   ],
+   "expected": [
+    [
+     "bearer",
+     null,
+     [
+      [
+       "error",
+       "insufficient_user_authentication"
+      ],
+      [
+       "error_description",
+       "A different authentication level is required"
+      ],
+      [
+       "acr_values",
+       "myACR"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "docker-registry",
+   "fields": [
+    "Bearer realm=\"https://auth.docker.io/token\",service=\"registry.docker.io\",scope=\"repository:samalba/my-app:pull,push\""
+   ],
+   "expected": [
+    [
+     "bearer",
+     null,
+     [
+      [
+       "realm",
+       "https://auth.docker.io/token"
+      ],
+      [
+       "service",
+       "registry.docker.io"
+      ],
+      [
+       "scope",
+       "repository:samalba/my-app:pull,push"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "rfc",
+   "id": "negotiate-bare",
+   "fields": [
+    "Negotiate"
+   ],
+   "expected": [
+    [
+     "negotiate",
+     null,
+     []
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "token68-then-challenge",
+   "fields": [
+    "Negotiate oYH1MIHyoAMKAQ==, Basic realm=\"x\""
+   ],
+   "expected": [
+    [
+     "negotiate",
+     "oYH1MIHyoAMKAQ==",
+     []
+    ],
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "x"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "token68-bare-word",
+   "fields": [
+    "Basic realm"
+   ],
+   "expected": [
+    [
+     "basic",
+     "realm",
+     []
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "token68-trailing-equals",
+   "fields": [
+    "Basic realm="
+   ],
+   "expected": [
+    [
+     "basic",
+     "realm=",
+     []
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "empty",
+   "fields": [
+    ""
+   ],
+   "expected": []
+  },
+  {
+   "suite": "edge",
+   "id": "only-commas",
+   "fields": [
+    " , ,, "
+   ],
+   "expected": []
+  },
+  {
+   "suite": "edge",
+   "id": "trailing-commas",
+   "fields": [
+    "Basic realm=\"x\",, ,"
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "x"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "tabs",
+   "fields": [
+    "Basic\trealm\t=\t\"x\"\t"
+   ],
+   "expected": [
+    [
+     "basic",
+     null,
+     [
+      [
+       "realm",
+       "x"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "quoted-comma-and-equals",
+   "fields": [
+    "A b=\"1, c=2\", d=3"
+   ],
+   "expected": [
+    [
+     "a",
+     null,
+     [
+      [
+       "b",
+       "1, c=2"
+      ],
+      [
+       "d",
+       "3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "bad-start",
+   "fields": [
+    "=Basic"
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "bad-scheme-char",
+   "fields": [
+    "Basic(1) realm=\"x\""
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "value-then-junk",
+   "fields": [
+    "Basic realm=\"a\" \"b\""
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "token68-then-bare-scheme",
+   "fields": [
+    "Basic realm=, x"
+   ],
+   "expected": [
+    [
+     "basic",
+     "realm=",
+     []
+    ],
+    [
+     "x",
+     null,
+     []
+    ]
+   ]
+  },
+  {
+   "suite": "edge",
+   "id": "param-without-value",
+   "fields": [
+    "Basic a=\"b\", realm=, x"
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "equals-only",
+   "fields": [
+    "Basic =x"
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "double-equals",
+   "fields": [
+    "A b==c"
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "control-in-quoted",
+   "fields": [
+    "Basic realm=\"a\u0000b\""
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "newline-in-quoted",
+   "fields": [
+    "Basic realm=\"a\nb\""
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "token68-then-junk",
+   "fields": [
+    "Negotiate abc== def"
+   ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "duplicate-case-insensitive",
+   "fields": [
+    "Basic realm=\"a\", REALM=\"b\""
+   ],
+   "expected": null
+  }
+ ],
+ "lenient": {
+  "simplebasiccomma2": [
+   [
+    "basic",
+    null,
+    [
+     [
+      "realm",
+      "foo"
+     ]
+    ]
+   ]
+  ],
+  "simplebasic2realms": [
+   [
+    "basic",
+    null,
+    [
+     [
+      "realm",
+      "foo"
+     ]
+    ]
+   ]
+  ],
+  "missingquote": [
+   [
+    "basic",
+    null,
+    [
+     [
+      "realm",
+      "basic"
+     ]
+    ]
+   ]
+  ],
+  "simplebasictokbs": [
+   [
+    "basic",
+    null,
+    [
+     [
+      "realm",
+      "\\f\\o\\o"
+     ]
+    ]
+   ]
+  ],
+  "duplicate-case-insensitive": [
+   [
+    "basic",
+    null,
+    [
+     [
+      "realm",
+      "a"
+     ]
+    ]
+   ]
+  ]
+ },
+ "awsSigV4": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20150830/us-east-1/iam/aws4_request, SignedHeaders=content-type;host;x-amz-date, Signature=5d672d79c15b13162d9279b0855cfba6789a8edb4c82c400e06b5924a6f2b5d7"
+}

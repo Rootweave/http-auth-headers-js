@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+coverage-full/
+coverage.json
+benchmarks/node_modules/

@@ -1,0 +1,13 @@
+{
+  "name": "compare-www-authenticate-parsers",
+  "private": true,
+  "description": "Scores WWW-Authenticate parsers against ../test/cases.json. Not part of the published package.",
+  "type": "module",
+  "scripts": {
+    "compare": "node compare.mjs"
+  },
+  "dependencies": {
+    "auth-header": "1.0.0",
+    "http-auth-utils": "7.1.1"
+  }
+}

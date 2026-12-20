@@ -1,0 +1,49 @@
+{
+  "name": "@rootweave/http-auth-headers",
+  "version": "0.1.0",
+  "description": "Parse and build HTTP authentication headers (WWW-Authenticate, Authorization) per RFC 9110, with Basic, Bearer and DPoP helpers",
+  "keywords": [
+    "http",
+    "www-authenticate",
+    "authorization",
+    "authentication",
+    "challenge",
+    "bearer",
+    "oauth",
+    "rfc9110",
+    "header"
+  ],
+  "license": "MIT",
+  "author": "Rootweave",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rootweave/http-auth-headers-js.git"
+  },
+  "homepage": "https://github.com/Rootweave/http-auth-headers-js#readme",
+  "bugs": "https://github.com/Rootweave/http-auth-headers-js/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2"
+  }
+}
