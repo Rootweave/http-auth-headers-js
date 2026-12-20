@@ -58,8 +58,8 @@ abstract class AuthItem {
 
   /** The value of a parameter; `name` is case-insensitive. */
   get(name: string): string | undefined {
-    const key = name.toLowerCase();
-    return Object.prototype.hasOwnProperty.call(this.params, key) ? this.params[key] : undefined;
+    const key = asciiLower(String(name));
+    return key !== null && Object.prototype.hasOwnProperty.call(this.params, key) ? this.params[key] : undefined;
   }
 
   /** The `realm` parameter, if present. */
@@ -70,7 +70,10 @@ abstract class AuthItem {
 
 /** One challenge from a WWW-Authenticate or Proxy-Authenticate field. */
 export class Challenge extends AuthItem {
-  /** Serializes the challenge, quoting every parameter value. */
+  /**
+   * Serializes the challenge, quoting every parameter value. Throws
+   * AuthHeaderError if a value is not printable ASCII (see buildChallenge).
+   */
   override toString(): string {
     return buildChallenge(this.scheme, this.paramList, { token68: this.token68 ?? undefined });
   }
@@ -78,7 +81,10 @@ export class Challenge extends AuthItem {
 
 /** The credentials from an Authorization or Proxy-Authorization field. */
 export class Credentials extends AuthItem {
-  /** Serializes the credentials, quoting every parameter value. */
+  /**
+   * Serializes the credentials, quoting every parameter value. Throws
+   * AuthHeaderError if a value is not printable ASCII (see buildChallenge).
+   */
   override toString(): string {
     return buildCredentials(this.scheme, this.paramList, { token68: this.token68 ?? undefined });
   }
@@ -109,6 +115,11 @@ function isQtext(char: string): boolean {
   // Characters above U+00FF are accepted like obs-text, because header
   // values often arrive already decoded.
   return char === "\t" || (char >= " " && char <= "~" && char !== '"' && char !== "\\") || char >= "\x80";
+}
+
+/** ASCII-only lower case (RFC 9110 case-insensitivity covers ASCII), or null for non-ASCII. */
+function asciiLower(text: string): string | null {
+  return /^[\x00-\x7f]*$/.test(text) ? text.toLowerCase() : null;
 }
 
 function isControl(char: string): boolean {
@@ -250,7 +261,9 @@ class Parser {
     if (!this.strict) {
       let end = this.text.indexOf(",", this.pos);
       if (end === -1) end = this.text.length;
-      const value = this.text.slice(this.pos, end).replace(/[ \t]+$/, "");
+      // Trim trailing whitespace by hand: /[ \t]+$/ backtracks quadratically.
+      while (end > this.pos && (this.text[end - 1] === " " || this.text[end - 1] === "\t")) end -= 1;
+      const value = this.text.slice(this.pos, end);
       if ([...value].some(isControl)) throw this.error("control character in parameter value");
       this.pos += value.length;
       return [name.toLowerCase(), value];
@@ -370,7 +383,7 @@ export function parseAuthParams(value: string, options?: ParseOptions): Record<s
 
 /** Returns the first challenge with the given scheme (case-insensitive). */
 export function findChallenge(challenges: Iterable<Challenge>, scheme: string): Challenge | undefined {
-  const wanted = scheme.toLowerCase();
+  const wanted = asciiLower(String(scheme));
   for (const challenge of challenges) {
     if (challenge.scheme === wanted) return challenge;
   }
@@ -387,14 +400,21 @@ export interface BuildOptions {
 }
 
 function build(scheme: string, params: ParamsInput | undefined, options: BuildOptions | undefined): string {
-  if (typeof scheme !== "string" || !TOKEN_FULL.test(scheme)) {
-    throw new AuthHeaderError(`scheme must be a token, not ${JSON.stringify(scheme)}`);
+  if (typeof scheme !== "string") throw new TypeError("scheme must be a string");
+  if (!TOKEN_FULL.test(scheme)) throw new AuthHeaderError(`scheme must be a token, not ${JSON.stringify(scheme)}`);
+  let pairs: ReadonlyArray<readonly [string, string]>;
+  if (params === undefined) {
+    pairs = [];
+  } else if (Array.isArray(params)) {
+    pairs = params as ReadonlyArray<readonly [string, string]>;
+    for (const pair of pairs) {
+      if (!Array.isArray(pair) || pair.length !== 2) throw new TypeError("params must be [name, value] pairs");
+    }
+  } else if (typeof params === "object" && params !== null && [Object.prototype, null].includes(Object.getPrototypeOf(params))) {
+    pairs = Object.entries(params as Record<string, string>);
+  } else {
+    throw new TypeError("params must be a plain object or an array of [name, value] pairs");
   }
-  const pairs: ReadonlyArray<readonly [string, string]> = params === undefined
-    ? []
-    : Array.isArray(params)
-      ? (params as ReadonlyArray<readonly [string, string]>)
-      : Object.entries(params as Record<string, string>);
   const token68 = options?.token68;
   if (token68 !== undefined) {
     if (pairs.length > 0) {
@@ -408,7 +428,8 @@ function build(scheme: string, params: ParamsInput | undefined, options: BuildOp
   const seen = new Set<string>();
   const parts: string[] = [];
   for (const [name, value] of pairs) {
-    if (typeof name !== "string" || !TOKEN_FULL.test(name)) {
+    if (typeof name !== "string") throw new TypeError("parameter names must be strings");
+    if (!TOKEN_FULL.test(name)) {
       throw new AuthHeaderError(`parameter name must be a token, not ${JSON.stringify(name)}`);
     }
     if (seen.has(name.toLowerCase())) throw new AuthHeaderError(`parameter ${JSON.stringify(name)} appears more than once`);
@@ -463,10 +484,13 @@ function hasControl(text: string): boolean {
  * @throws {AuthHeaderError} if `userId` contains ":" or either value a control character.
  */
 export function encodeBasic(userId: string, password: string): string {
+  if (typeof userId !== "string" || typeof password !== "string") {
+    throw new TypeError("userId and password must be strings");
+  }
   if (userId.includes(":")) throw new AuthHeaderError("a Basic user-id must not contain ':'");
   if (hasControl(userId)) throw new AuthHeaderError("userId contains a control character");
   if (hasControl(password)) throw new AuthHeaderError("password contains a control character");
-  if (!`${userId}${password}`.isWellFormed()) {
+  if (!userId.isWellFormed() || !password.isWellFormed()) {
     throw new AuthHeaderError("userId or password contains a lone surrogate");
   }
   const bytes = new TextEncoder().encode(`${userId}:${password}`);
@@ -495,7 +519,8 @@ export function decodeBasic(credentials: string | Credentials): [userId: string,
   const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
   let text: string;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    // ignoreBOM keeps a leading U+FEFF: it is part of the user-id, not a marker.
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
   } catch {
     text = binary; // ISO-8859-1: one character per byte
   }

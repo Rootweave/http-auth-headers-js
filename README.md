@@ -98,8 +98,9 @@ buildChallenge("Bearer", { realm: "api", error: "invalid_token" });
 `Challenge` and `Credentials` are frozen objects with `scheme` (lower case),
 `token68` (a string or `null`), `params` (lower-case names to unquoted
 values), `paramList` (the parameters in the order sent), `realm`, and
-`get(name)` with a case-insensitive name. `String(challenge)` serializes
-it. `params` objects have no prototype, so a parameter called `__proto__`
+`get(name)` with a case-insensitive name (ASCII case only).
+`String(challenge)` serializes it; like the builders, it throws
+`AuthHeaderError` for values that are not printable ASCII. `params` objects have no prototype, so a parameter called `__proto__`
 or `constructor` is an ordinary key and cannot pollute anything.
 
 Every parse error throws `AuthHeaderError`.
@@ -132,7 +133,7 @@ strict mode accepts; a property-based test checks this.
 `params` is an object or an array of `[name, value]` pairs. Parameter values
 are always sent as quoted strings. They must be printable ASCII; anything
 else, including CR and LF, throws `AuthHeaderError`, so a challenge can
-never split a header.
+never split a header. Arguments of the wrong type throw `TypeError`.
 
 ### Basic (RFC 7617)
 

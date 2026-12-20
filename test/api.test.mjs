@@ -129,7 +129,6 @@ test("build", () => {
 test("build rejects", () => {
   const cases = [
     ["Bad scheme"],
-    [""],
     ["A", { "bad name": "x" }],
     ["A", [["a", "x"], ["A", "y"]]],
     ["A", { a: "x\r\nSet-Cookie: y" }],
@@ -143,6 +142,35 @@ test("build rejects", () => {
     assert.throws(() => buildCredentials(...args), AuthHeaderError, JSON.stringify(args));
   }
   assert.throws(() => buildChallenge("A", { a: 1 }), TypeError);
+  assert.throws(() => buildChallenge(""), AuthHeaderError);
+});
+
+test("review fixes", () => {
+  // Linear time for long whitespace runs in lenient values.
+  const started = performance.now();
+  parseChallenges("Foo a=b" + " ".repeat(100000) + "c", { strict: false });
+  assert.ok(performance.now() - started < 1000);
+  assert.equal(parseChallenges("Foo a=b \t ", { strict: false })[0].get("a"), "b");
+  // Surrogates split across the arguments are rejected.
+  assert.throws(() => encodeBasic("a\uD83D", "\uDE00"), AuthHeaderError);
+  // A BOM is part of the user-id.
+  assert.deepEqual(decodeBasic("Basic " + btoa("\xEF\xBB\xBFadmin:pw")), ["\uFEFFadmin", "pw"]);
+  // ASCII-only case folding.
+  const [c] = parseChallenges('Kerberos key="v"');
+  assert.equal(c.get("KEY"), "v");
+  assert.equal(c.get("\u212Aey"), undefined);
+  assert.equal(findChallenge([c], "\u212Aerberos"), undefined);
+  // Non-ASCII values parse but cannot be serialized.
+  assert.throws(() => String(parseChallenges('Basic realm="\u00e4"')[0]), AuthHeaderError);
+  // Wrong argument types.
+  assert.throws(() => buildChallenge("Bearer", new Map([["realm", "x"]])), TypeError);
+  assert.throws(() => buildChallenge("B", "abc"), TypeError);
+  assert.throws(() => buildChallenge("B", [["a"]]), TypeError);
+  assert.throws(() => buildChallenge(5), TypeError);
+  assert.throws(() => buildChallenge("B", [[5, "x"]]), TypeError);
+  assert.throws(() => encodeBasic(["a:b"], "pw"), TypeError);
+  assert.throws(() => encodeBasic(5, "x"), TypeError);
+  assert.equal(buildChallenge("B", Object.assign(Object.create(null), { a: "1" })), 'B a="1"');
 });
 
 test("Basic", () => {
