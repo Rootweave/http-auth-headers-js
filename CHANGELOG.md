@@ -3,7 +3,13 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
-## 0.1.1 - 2026-12-20
+## 0.1.2 - 2026-12-20
+
+Same code as 0.1.1, which was never published: the release workflow's publish
+step passed the tarball as `dist/<file>.tgz`, which npm 12 reads as a GitHub
+shorthand. The step now passes `./dist/<file>.tgz`.
+
+## 0.1.1 - 2026-12-20 (not published)
 
 Same fixes as the Python package 0.1.2, from an independent review:
 

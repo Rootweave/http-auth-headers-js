@@ -71,4 +71,6 @@ jobs:
             echo "New package: the first version is published through the release service (publish release)."
             exit 0
           fi
-          npm publish "$tarball" --access public
+          # "./" prefix: npm 12 reads a bare "dist/x.tgz" as the GitHub shorthand "github:dist/x.tgz"
+          # and refuses it (EALLOWGIT).
+          npm publish "./$tarball" --access public

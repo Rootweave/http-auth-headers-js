@@ -155,7 +155,7 @@ cases were written for this package. Measured on 2026-12-20 with Node.js 26.
 
 | Library | Version | greenbytes suite | RFC examples | Grammar edge cases |
 |---|---|---:|---:|---:|
-| @rootweave/http-auth-headers | 0.1.1 | 32/32 | 13/13 | 20/20 |
+| @rootweave/http-auth-headers | 0.1.2 | 32/32 | 13/13 | 20/20 |
 | auth-header | 1.0.0 | 16/32 | 9/13 | 7/20 |
 | http-auth-utils | 7.1.1 | 12/32 | 4/13 | 10/20 |
 
