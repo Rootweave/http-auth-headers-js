@@ -1126,6 +1126,14 @@
    "fields": [
     "Basic\trealm\t=\t\"x\"\t"
    ],
+   "expected": null
+  },
+  {
+   "suite": "edge",
+   "id": "tabs-in-bws",
+   "fields": [
+    "Basic realm\t=\t\"x\"\t"
+   ],
    "expected": [
     [
      "basic",
@@ -1319,6 +1327,18 @@
      [
       "realm",
       "a"
+     ]
+    ]
+   ]
+  ],
+  "tabs": [
+   [
+    "basic",
+    null,
+    [
+     [
+      "realm",
+      "x"
      ]
     ]
    ]

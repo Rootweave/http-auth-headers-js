@@ -72,9 +72,11 @@ test("parseCredentials", () => {
   assert.equal(digest.get("username"), "Mufasa");
   assert.equal(digest.get("nc"), "00000001");
   assert.equal(String(parseCredentials("Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==")), "basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==");
-  for (const bad of ["", "Basic a, Bearer b", "Basic a b"]) {
-    assert.throws(() => parseCredentials(bad), AuthHeaderError);
+  for (const bad of ["", "Basic a, Bearer b", "Basic a b", ", Basic abc", "Basic abc,", "Basic abc, ,", "=x"]) {
+    assert.throws(() => parseCredentials(bad), AuthHeaderError, bad);
   }
+  assert.equal(parseCredentials(", Basic abc,", { strict: false }).token68, "abc");
+  assert.deepEqual({ ...parseCredentials("Digest a=b,, c=d").params }, { a: "b", c: "d" });
   assert.throws(() => parseCredentials(["Basic a"]), TypeError);
 });
 
@@ -101,6 +103,7 @@ test("lenient details", () => {
 test("error messages", () => {
   assert.throws(() => parseChallenges('Basic realm="a" x'), /position/);
   assert.throws(() => parseChallenges('Basic realm="a\\'), /unterminated/);
+  assert.equal(parseChallenges('Basic realm="x\\', { strict: false })[0].realm, "x\\");
   assert.throws(() => parseChallenges('Basic realm="a\\\x00"'), /quoted-pair/);
   const error = (() => {
     try {

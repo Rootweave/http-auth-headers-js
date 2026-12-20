@@ -104,7 +104,9 @@ or `constructor` is an ordinary key and cannot pollute anything.
 
 Every parse error throws `AuthHeaderError`.
 
-Strict mode (the default) follows RFC 9110: empty list elements are allowed
+Strict mode (the default) follows RFC 9110: only spaces separate the scheme
+from what follows, `Authorization` holds exactly one set of credentials,
+empty list elements are allowed
 (`, Basic realm="x",`), obsolete line folding is treated as a space, a
 parameter may appear only once per challenge, and quoted strings must be
 terminated. `{ strict: false }` additionally accepts these mistakes, and
@@ -113,6 +115,7 @@ nothing else:
 | Mistake | Example | Result |
 |---|---|---|
 | No space between scheme and parameters, only a comma | `Basic, realm="x"` | `basic` with `realm` |
+| A tab instead of a space after the scheme | `Basic<TAB>realm="x"` | `basic` with `realm` |
 | Repeated parameter | `Basic realm="a", realm="b"` | `realm` is `a` (first wins) |
 | Unterminated quoted string at the end | `Basic realm="x` | `realm` is `x` |
 | Unquoted value with characters a token does not allow | `AWS4-HMAC-SHA256 Credential=AKID/20150830/us-east-1/iam/aws4_request, SignedHeaders=host;x-amz-date, Signature=fe5f80f7` | values run to the next comma |
@@ -151,9 +154,9 @@ cases were written for this package. Measured on 2026-12-20 with Node.js 26.
 
 | Library | Version | greenbytes suite | RFC examples | Grammar edge cases |
 |---|---|---:|---:|---:|
-| @rootweave/http-auth-headers | 0.1.0 | 32/32 | 13/13 | 19/19 |
-| auth-header | 1.0.0 | 16/32 | 9/13 | 6/19 |
-| http-auth-utils | 7.1.1 | 12/32 | 4/13 | 9/19 |
+| @rootweave/http-auth-headers | 0.1.1 | 32/32 | 13/13 | 20/20 |
+| auth-header | 1.0.0 | 16/32 | 9/13 | 7/20 |
+| http-auth-utils | 7.1.1 | 12/32 | 4/13 | 10/20 |
 
 Both other libraries return a single challenge per header value, so every
 case with two challenges fails for them. http-auth-utils also only accepts

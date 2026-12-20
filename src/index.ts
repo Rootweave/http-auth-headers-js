@@ -21,6 +21,7 @@ export interface ParseOptions {
   /**
    * Follow RFC 9110 exactly (the default). With `false`, also accept the
    * mistakes listed in the README: a comma but no space after the scheme,
+   * a tab instead of a space after the scheme,
    * repeated parameters (the first wins), an unterminated quoted string at
    * the end, and unquoted values with characters a token does not allow.
    */
@@ -88,7 +89,9 @@ const TOKEN_FULL = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 const TOKEN68 = /[A-Za-z0-9\-._~+/]+=*/y;
 const TOKEN68_FULL = /^[A-Za-z0-9\-._~+/]+=*$/;
 const OWS = /[ \t]*/y;
-const SP = /[ \t]+/y;
+// RFC 9110 section 11: auth-scheme [ 1*SP ( token68 / #auth-param ) ].
+const SP = / +/y;
+const SP_OR_TAB = /[ \t]+/y;
 const OBS_FOLD = /\r?\n[ \t]+/g;
 
 function matchAt(regex: RegExp, text: string, pos: number): RegExpExecArray | null {
@@ -162,7 +165,7 @@ class Parser {
 
   /** What follows the scheme: [ 1*SP ( token68 / #auth-param ) ]. */
   itemBody(scheme: string): Item {
-    const space = matchAt(SP, this.text, this.pos);
+    const space = matchAt(this.strict ? SP : SP_OR_TAB, this.text, this.pos);
     if (space === null) {
       if (this.atEnd() || this.peek() === ",") {
         if (!this.strict && this.peek() === "," && this.paramFollowsComma()) {
@@ -267,7 +270,12 @@ class Parser {
         return out;
       }
       if (char === "\\") {
-        if (this.pos + 1 >= text.length) break;
+        if (this.pos + 1 >= text.length) {
+          if (this.strict) break;
+          // Lenient: a lone backslash at the very end is kept.
+          this.pos += 1;
+          return out + "\\";
+        }
         char = text.charAt(this.pos + 1);
         if (!isQtext(char) && char !== '"' && char !== "\\") {
           this.pos += 1;
@@ -325,7 +333,18 @@ export function parseChallenges(value: string | readonly string[], options?: Par
  */
 export function parseCredentials(value: string, options?: ParseOptions): Credentials {
   if (typeof value !== "string") throw new TypeError(`expected a string, not ${typeof value}`);
-  const items = new Parser(asText(value), isStrict(options)).items();
+  const parser = new Parser(asText(value), isStrict(options));
+  if (parser.strict) {
+    // credentials is a single value, not a list (RFC 9110 section 11.6.2).
+    parser.skipOws();
+    const scheme = parser.token();
+    if (scheme === null) throw parser.error("expected an authentication scheme");
+    const [s, token68, params] = parser.itemBody(scheme.toLowerCase());
+    parser.skipOws();
+    if (!parser.atEnd()) throw parser.error("expected one set of credentials");
+    return new Credentials(s, token68, params);
+  }
+  const items = parser.items();
   if (items.length !== 1) throw new AuthHeaderError(`expected one set of credentials, found ${items.length}`);
   const [scheme, token68, params] = items[0] as Item;
   return new Credentials(scheme, token68, params);
